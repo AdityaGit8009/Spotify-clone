@@ -63,7 +63,9 @@ audio.addEventListener("volumechange", syncVolume);
 document.querySelector(".volume-controls").hidden = false;
 syncVolume();
 
+const enableShortcuts = document.querySelector("#enable-shortcuts");
 document.addEventListener("keydown", event => {
+  if (!enableShortcuts.checked) return;
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const target = event.target;
   if (!(target instanceof Element) || target.isContentEditable) return;
