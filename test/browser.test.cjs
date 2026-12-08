@@ -145,6 +145,23 @@ test("seek and volume shortcuts follow the media while focused inputs keep their
   assert.deepEqual(await media.evaluate(element => [element.muted, element.paused]), [false, true]);
 });
 
+test("keyboard shortcuts can be disabled while on-screen controls still work", async t => {
+  const page = await newPage(t);
+  await page.goto(site.base);
+  await page.getByText("Shortcuts", {exact: true}).click();
+  await page.getByRole("checkbox", {name: "Enable keyboard shortcuts"}).uncheck();
+  await page.locator("#local-title").click();
+
+  const mute = page.getByRole("button", {name: "Mute", exact: true});
+  await page.keyboard.press("m");
+  assert.equal(await mute.count(), 1);
+  await page.keyboard.press("/");
+  assert.equal(await page.getByRole("searchbox").evaluate(element => element === document.activeElement), false);
+
+  await mute.click();
+  assert.equal(await page.getByRole("button", {name: "Unmute", exact: true}).count(), 1);
+});
+
 test("search filters matching shelves and previewing covers leaves the selected recording playing", async t => {
   const page = await newPage(t, {viewport: {width: 375, height: 780}});
   await page.goto(site.base + "Spotify/index.html");
