@@ -2,6 +2,8 @@
 
 A static music library built with HTML, CSS and JavaScript. Play the two recordings included in the project or browse the original cover artwork. The player loads its scripts, styles, images and audio from the checkout.
 
+[Open the live demo on Vercel](https://adityagit-spotify-library.vercel.app)
+
 ## Open the player
 
 Open the root entry in a browser. The original player URL also works directly. [Root entry](index.html) · [Original player](Spotify/index.html)
