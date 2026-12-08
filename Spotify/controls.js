@@ -64,6 +64,19 @@ document.querySelector(".volume-controls").hidden = false;
 syncVolume();
 
 const enableShortcuts = document.querySelector("#enable-shortcuts");
+const shortcutSettingKey = "music-library-shortcuts";
+try {
+  enableShortcuts.checked = localStorage.getItem(shortcutSettingKey) !== "off";
+} catch {
+  // The control still works during this visit when storage is unavailable.
+}
+enableShortcuts.addEventListener("change", () => {
+  try {
+    localStorage.setItem(shortcutSettingKey, enableShortcuts.checked ? "on" : "off");
+  } catch {
+    // Keep the current setting for this visit.
+  }
+});
 document.addEventListener("keydown", event => {
   if (!enableShortcuts.checked) return;
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;

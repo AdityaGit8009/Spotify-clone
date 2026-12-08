@@ -162,6 +162,18 @@ test("keyboard shortcuts can be disabled while on-screen controls still work", a
   assert.equal(await page.getByRole("button", {name: "Unmute", exact: true}).count(), 1);
 });
 
+test("the shortcuts setting persists after reload", async t => {
+  const page = await newPage(t);
+  await page.goto(site.base);
+  const menu = page.getByText("Shortcuts", {exact: true});
+  const checkbox = page.getByRole("checkbox", {name: "Enable keyboard shortcuts"});
+  await menu.click();
+  await checkbox.uncheck();
+  await page.reload();
+  await menu.click();
+  assert.equal(await checkbox.isChecked(), false);
+});
+
 test("search filters matching shelves and previewing covers leaves the selected recording playing", async t => {
   const page = await newPage(t, {viewport: {width: 375, height: 780}});
   await page.goto(site.base + "Spotify/index.html");
